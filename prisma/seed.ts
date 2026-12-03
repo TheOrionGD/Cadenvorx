@@ -32,10 +32,10 @@ async function main() {
   console.log("Database tables purged.");
 
   // 2. Create Users
-  const user1 = await prisma.user.create({ data: { email: "godfrey@cadence.sh", name: "Godfrey" } });
-  const user2 = await prisma.user.create({ data: { email: "yuvaraj@cadence.sh", name: "Yuvaraj" } });
-  const user3 = await prisma.user.create({ data: { email: "vijesh@cadence.sh", name: "Vijesh" } });
-  const user4 = await prisma.user.create({ data: { email: "santosh@cadence.sh", name: "Santosh" } });
+  const user1 = await prisma.user.create({ data: { email: "godfrey@cadenvorx.sh", name: "Godfrey" } });
+  const user2 = await prisma.user.create({ data: { email: "yuvaraj@cadenvorx.sh", name: "Yuvaraj" } });
+  const user3 = await prisma.user.create({ data: { email: "vijesh@cadenvorx.sh", name: "Vijesh" } });
+  const user4 = await prisma.user.create({ data: { email: "santosh@cadenvorx.sh", name: "Santosh" } });
 
   // 3. Create Workspace
   const workspace = await prisma.workspace.create({

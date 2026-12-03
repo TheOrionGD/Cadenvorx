@@ -19,7 +19,7 @@ test.describe("Login Routing & Auth Bypass E2E Checks", () => {
     await page.goto("http://localhost:3000/login");
 
     // Check title/header elements
-    await expect(page.locator("h2")).toContainText("Welcome to Cadence");
+    await expect(page.locator("h2")).toContainText("Welcome to Cadenvorx");
 
     // Click on bypass action button
     const bypassButton = page.locator("#btn-bypass-auth");

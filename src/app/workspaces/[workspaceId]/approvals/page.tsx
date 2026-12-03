@@ -21,7 +21,7 @@ const mockApprovals = [
     taskTitle: "Claims Ingestion verification",
     submittedBy: "Vijesh",
     sandboxResult: "Vitest: 3 passed, 0 failed (0.42s)",
-    codeReference: "https://github.com/Orion/cadence-claims/8a4f9d2b",
+    codeReference: "https://github.com/Orion/cadenvorx-claims/8a4f9d2b",
   },
 ];
 

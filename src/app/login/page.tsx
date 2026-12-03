@@ -18,7 +18,7 @@ export default function LoginPage() {
     <div className="flex-1 flex flex-col items-center justify-center p-6 bg-slate-950">
       <div className="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900/60 p-8 shadow-2xl backdrop-blur-md">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-white tracking-tight">Welcome to Cadence</h2>
+          <h2 className="text-2xl font-bold text-white tracking-tight">Welcome to Cadenvorx</h2>
           <p className="mt-2 text-sm text-slate-400">Sign in to manage your workspaces and auto-assignments</p>
         </div>
 

@@ -15,7 +15,7 @@ import Link from "next/link";
 
 // Mock list of integrations
 const mockIntegrations = [
-  { id: "github", name: "GitHub Connector", description: "Links repositories to tasks and triggers the Second-Brain agent documentation sync.", connected: true, details: "Connected to TheOrionGD/Cadence" },
+  { id: "github", name: "GitHub Connector", description: "Links repositories to tasks and triggers the Second-Brain agent documentation sync.", connected: true, details: "Connected to TheOrionGD/Cadenvorx" },
   { id: "slack", name: "Slack Notifications", description: "Stream task reassignment activity logs and sandbox alerts to Slack channels.", connected: false, details: "OAuth Auth Required" },
   { id: "teams", name: "Microsoft Teams", description: "Deliver daily summaries and scheduling alerts to Microsoft Teams channels.", connected: false, details: "OAuth Auth Required" },
 ];

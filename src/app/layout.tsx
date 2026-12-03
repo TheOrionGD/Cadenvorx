@@ -18,7 +18,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Cadence - Autonomous Work Orchestration",
+  title: "Cadenvorx - Autonomous Work Orchestration",
   description: "Continuous self-balancing task allocation for teams working on datasets.",
 };
 
@@ -44,7 +44,7 @@ export default function RootLayout({
         <div className="flex min-h-screen flex-col">
           <header className="border-b border-slate-800 bg-slate-900/50 p-4 backdrop-blur-md">
             <div className="mx-auto flex max-w-7xl items-center justify-between">
-              <span className="text-xl font-bold tracking-tight text-white">Cadence Platform</span>
+              <span className="text-xl font-bold tracking-tight text-white">Cadenvorx Platform</span>
               <nav className="flex space-x-4 text-sm text-slate-400">
                 <a href="/" className="hover:text-white transition-colors">Home</a>
                 <a href="/workspaces" className="hover:text-white transition-colors">Workspaces</a>

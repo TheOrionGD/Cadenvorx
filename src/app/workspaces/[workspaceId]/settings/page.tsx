@@ -60,7 +60,7 @@ export default function WorkspaceSettingsPage({
               <label className="text-xs font-semibold text-slate-400 block">Custom Domain Slug</label>
               <input
                 type="text"
-                placeholder="company-workspace.cadence.sh"
+                placeholder="company-workspace.cadenvorx.sh"
                 className="w-full bg-slate-950 border border-slate-800 focus:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition-all"
               />
             </div>

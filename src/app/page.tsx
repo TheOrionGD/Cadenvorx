@@ -27,7 +27,7 @@ export default function Home() {
           </span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-400">
-          Cadence handles parsing large datasets, routing items to team members matching their exact skill profile scores, monitoring completion velocity, and executing code validation sandboxes in real time.
+          Cadenvorx handles parsing large datasets, routing items to team members matching their exact skill profile scores, monitoring completion velocity, and executing code validation sandboxes in real time.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

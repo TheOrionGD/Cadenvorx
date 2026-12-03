@@ -1,8 +1,8 @@
-# Cadence
+# Cadenvorx
 
 **Autonomous Work Orchestration Platform for Teams & Agencies**
 
-Cadence is a production-grade, multi-tenant, open-source application that enables teams to plan, track, and collaborate on projects efficiently. It demonstrates real-world full-stack engineering practices, scalable system design, AI-assisted workflows, and clean separation of concerns across frontend, backend, and infrastructure layers — built on a 2026-current, type-safe stack.
+Cadenvorx is a production-grade, multi-tenant, open-source application that enables teams to plan, track, and collaborate on projects efficiently. It demonstrates real-world full-stack engineering practices, scalable system design, AI-assisted workflows, and clean separation of concerns across frontend, backend, and infrastructure layers — built on a 2026-current, type-safe stack.
 ---
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
@@ -71,13 +71,13 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Overview
 
-Cadence allows organizations to create isolated workspaces where teams can manage projects, assign tasks, collaborate in real time, and analyze productivity through dashboards — now enhanced with AI-assisted prioritization and insights. The platform follows a **multi-tenant open-source architecture** with strict workspace-level data isolation, end-to-end type safety, and an AI integration layer built for the LLM era.
+Cadenvorx allows organizations to create isolated workspaces where teams can manage projects, assign tasks, collaborate in real time, and analyze productivity through dashboards — now enhanced with AI-assisted prioritization and insights. The platform follows a **multi-tenant open-source architecture** with strict workspace-level data isolation, end-to-end type safety, and an AI integration layer built for the LLM era.
 
 ### Positioning
 
-> **Cadence is an Autonomous Work Orchestration Platform** that continuously distributes, optimizes, predicts, and coordinates human work across teams and organizations with minimal managerial intervention.
+> **Cadenvorx is an Autonomous Work Orchestration Platform** that continuously distributes, optimizes, predicts, and coordinates human work across teams and organizations with minimal managerial intervention.
 
-Where traditional tools like Asana or Monday.com help teams **manage tasks**, Cadence helps organizations **execute operational work autonomously** — moving the product from passive task tracking into active, continuous work orchestration. The system doesn't just assign work once; it keeps watching, reallocating, predicting, and explaining its decisions for as long as the project runs.
+Where traditional tools like Asana or Monday.com help teams **manage tasks**, Cadenvorx helps organizations **execute operational work autonomously** — moving the product from passive task tracking into active, continuous work orchestration. The system doesn't just assign work once; it keeps watching, reallocating, predicting, and explaining its decisions for as long as the project runs.
 
 ---
 
@@ -128,7 +128,7 @@ Where traditional tools like Asana or Monday.com help teams **manage tasks**, Ca
 ### Role Notes
 
 * **Super Admin** sits above workspace boundaries — used for platform support/operations, not assignable by Owners.
-* **System Admin** is the role for the service provider/agency running Cadence as a managed offering — e.g., a dev shop or consultancy that sets up and operates the platform on behalf of client organizations. They get a **cross-workspace portfolio view** across every client org they service (provisioning new client workspaces, monitoring health/usage, and platform status), but cannot see internal task-level content inside a client's workspace unless explicitly granted Owner/Admin access within that workspace. This is distinct from Super Admin, which is internal platform/infrastructure access — System Admin is a customer-facing, service-delivery role.
+* **System Admin** is the role for the service provider/agency running Cadenvorx as a managed offering — e.g., a dev shop or consultancy that sets up and operates the platform on behalf of client organizations. They get a **cross-workspace portfolio view** across every client org they service (provisioning new client workspaces, monitoring health/usage, and platform status), but cannot see internal task-level content inside a client's workspace unless explicitly granted Owner/Admin access within that workspace. This is distinct from Super Admin, which is internal platform/infrastructure access — System Admin is a customer-facing, service-delivery role.
 * **Admin** is a new delegated tier so Owners can hand off day-to-day workspace management without exposing workspace owner settings.
 * **Manager** is new and sits between Owner and Member — manages skill profiles, oversees the auto-assignment engine for their team, and runs project-level reporting, without full workspace admin rights.
 * **Contributor** is built for agencies/freelancers — access expires automatically at a configurable date or on project close.
@@ -274,7 +274,7 @@ POST   /api/v1/ai/prioritize
 
 ### Agentic AI Workflows (Google Agent Development Kit)
 
-Cadence uses **Google ADK** to run autonomous, multi-step agents rather than single-shot LLM calls for anything that requires orchestration across tools/state:
+Cadenvorx uses **Google ADK** to run autonomous, multi-step agents rather than single-shot LLM calls for anything that requires orchestration across tools/state:
 
 * **Triage Agent** – continuously scans incoming file uploads and unassigned work units, decides priority order, and hands off to the Auto-Assignment engine without a human trigger.
 * **Reassignment Agent** – watches for completed work units, blocked tasks, or members going over capacity, and re-routes work in real time (the agentic backbone behind the Skill-Based Auto Task Assignment feature).
@@ -285,22 +285,22 @@ Cadence uses **Google ADK** to run autonomous, multi-step agents rather than sin
 
 ### Agency Portfolio Mode (Service Product)
 
-Cadence can be deployed/sold as a **managed service** by an agency or consultancy. This mode is built around the new **System Admin** role:
+Cadenvorx can be deployed/sold as a **managed service** by an agency or consultancy. This mode is built around the new **System Admin** role:
 
 * A **System Admin** account is created at the service-provider level, sitting above individual client workspaces.
 * From a single **Portfolio Dashboard**, the System Admin can: provision new client workspaces, monitor usage/health/SLA metrics across all clients, monitor platform resources, and apply standardized templates/policies across client orgs.
 * Each client workspace remains fully isolated — the System Admin's portfolio view shows aggregate metrics (status, activity, utilization) but not internal task/file content, unless the client explicitly grants elevated access for support purposes.
-* This positions Cadence not just as a self-hosted tool, but as a white-label-able platform that an agency can operate on behalf of its own client base.
+* This positions Cadenvorx not just as a self-hosted tool, but as a white-label-able platform that an agency can operate on behalf of its own client base.
 
 ---
 
 ## Skill-Based Auto Task Assignment
 
-This is Cadence's signature differentiator: a self-balancing task distribution engine built specifically for teams that work off CSV/Excel data sets (e.g., data cleanup, QA review, content tagging, claims processing). It removes manual task-handoff entirely.
+This is Cadenvorx's signature differentiator: a self-balancing task distribution engine built specifically for teams that work off CSV/Excel data sets (e.g., data cleanup, QA review, content tagging, claims processing). It removes manual task-handoff entirely.
 
 ### How It Works
 
-1. **File Ingestion** – A workspace Owner/Member uploads a CSV or Excel file (or connects a live Google Sheet/Drive source). Cadence parses it into discrete, assignable row-level or sheet-level work units.
+1. **File Ingestion** – A workspace Owner/Member uploads a CSV or Excel file (or connects a live Google Sheet/Drive source). Cadenvorx parses it into discrete, assignable row-level or sheet-level work units.
 2. **Skill Profile per Member** – Every team member has a **Skill Score** per task category (e.g., data validation, formatting, domain review), built from:
    * Historical completion speed and accuracy
    * Manager-assigned proficiency ratings
@@ -483,8 +483,8 @@ In most team-based projects (especially academic/college teams), work splits une
 ### Clone Repository
 
 ```bash
-git clone https://github.com/TheOrionGD/cadence.git
-cd cadence
+git clone https://github.com/TheOrionGD/Cadenvorx.git
+cd Cadenvorx
 ```
 
 ---
@@ -494,7 +494,7 @@ cd cadence
 Create a `.env` file in the backend directory:
 
 ```env
-DATABASE_URL=postgresql://user:password@localhost:5432/cadence
+DATABASE_URL=postgresql://user:password@localhost:5432/Cadenvorx
 REDIS_URL=redis://localhost:6379
 JWT_SECRET=your_jwt_secret
 JWT_REFRESH_SECRET=your_refresh_secret
@@ -574,7 +574,7 @@ Supported platforms:
 
 ## Development Team & Roles
 
-To ensure balanced workloads and avoid single-person development silos, the Cadence team operates on a **cross-functional, collaborative model**. Responsibilities are shared across complementary skill sets so that no single component (like the frontend portal or the database) is built in isolation.
+To ensure balanced workloads and avoid single-person development silos, the Cadenvorx team operates on a **cross-functional, collaborative model**. Responsibilities are shared across complementary skill sets so that no single component (like the frontend portal or the database) is built in isolation.
 
 ### Cross-Functional Collaboration Matrix
 
@@ -625,7 +625,7 @@ To ensure balanced workloads and avoid single-person development silos, the Cade
 
 ## Developer Story
 
-To see how the team collaborates in practice, let's trace the journey of building a new feature—like the **Skill-Based Auto Task Assignment** engine—as it flows through the codebase. This is a story of how our team's cross-functional roles work together to bring Cadence to life.
+To see how the team collaborates in practice, let's trace the journey of building a new feature—like the **Skill-Based Auto Task Assignment** engine—as it flows through the codebase. This is a story of how our team's cross-functional roles work together to bring Cadenvorx to life.
 
 ### Act I: The Architectural Blueprint & Intelligent Backbone
 The journey begins with **Godfrey (Lead Full-Stack Architect)**. He sits down to design the overall system topology and outline how the backend services communicate. He sets up the type-safe tRPC routers and designs the Zod request/response validation schemas. Since this feature requires intelligent triage, Godfrey constructs the multi-step agent workflows using the **Google Agent Development Kit (ADK)** and sets up model-routing logic to delegate heavy parsing tasks to Gemini and fast classifications to Groq.
@@ -651,13 +651,13 @@ This project is open-source and licensed under the **MIT License** — see the [
 
 ## Authors
 
-**[Team Cadence](https://github.com/TheOrionGD)**
+**[Team Cadenvorx](https://github.com/TheOrionGD)**
 
 ---
 
-### 🌟 Collaborate with Team Cadence
+### 🌟 Collaborate with Team Cadenvorx
 
-Cadence is a team of developers focused on building practical, impactful software through collaboration and thoughtful engineering.
+Cadenvorx is a team of developers focused on building practical, impactful software through collaboration and thoughtful engineering.
 
 If you're shaping a product, contributing to open source, building for a hackathon, or exploring a personal system, we'd be glad to connect with fellow builders who enjoy turning ideas into something meaningful.
 
