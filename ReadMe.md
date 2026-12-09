@@ -1,677 +1,906 @@
-# Cadenvorx
+<table align="center" width="100%">
+  <tr>
+    <td align="center" style="border: 2px solid #C9A227; padding: 28px; background-color: #414A4C;">
+      <h1 align="center"><strong>Cadenvorx</strong></h1>
+      <p align="center">
+        <em>Multi-tenant, AI-assisted engineering workspace platform with tRPC, Prisma, Clerk, and sandboxed code validation</em>
+      </p>
+    </td>
+  </tr>
+</table>
 
-**Autonomous Work Orchestration Platform for Teams & Agencies**
+<p align="center">
+  <img src="logo.png" alt="Cadenvorx — Project Logo" width="240" />
+</p>
 
-Cadenvorx is a production-grade, multi-tenant, open-source application that enables teams to plan, track, and collaborate on projects efficiently. It demonstrates real-world full-stack engineering practices, scalable system design, AI-assisted workflows, and clean separation of concerns across frontend, backend, and infrastructure layers — built on a 2026-current, type-safe stack.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-C9A227?style=flat-square" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Status-Active%20Prototype%20(v0.1.0)-C0C0C0?style=flat-square" alt="Status: Active Prototype (v0.1.0)" />
+  <img src="https://img.shields.io/badge/Built%20With-Next.js%2016%20%2B%20tRPC%2011-D4AF77?style=flat-square" alt="Built With Next.js 16 + tRPC 11" />
+</p>
+
+<p align="center">
+  <strong>A multi-tenant engineering workspace platform combining role-based access control, skill-driven task assignment, AI agents, and simulated sandboxed code validation.</strong>
+</p>
+
 ---
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+## 1. Project Title and Tagline
 
-First, run the development server:
+### Cadenvorx
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Cadenvorx (`v0.1.0`) is a multi-tenant, AI-assisted engineering workspace platform built with Next.js 16, React 19, tRPC 11, Prisma 5 (PostgreSQL), Clerk authentication, and the Vercel AI SDK. It is designed to coordinate engineering and data-processing tasks across isolated workspaces, combining 8-role RBAC, skill-based auto-assignment, AI triage/reassignment/documentation agents, and a sandboxed code validation runner.
+
+**Tagline:** Multi-tenant, AI-assisted engineering workspace platform for structured task execution, skill-based allocation, and governance.
+
+| Project information | Details |
+|---|---|
+| Project name | Cadenvorx |
+| Project category | Full-Stack Web Application |
+| Primary domain | Engineering Workspace & Task Governance |
+| Development status | Active Prototype (`v0.1.0`) |
+| Primary language | TypeScript (`^5`) |
+| Main framework | Next.js `16.2.10` (App Router) & tRPC `11.0.0-rc.374` |
+| Repository | [https://github.com/TheOrionGD/Cadenvorx](https://github.com/TheOrionGD/Cadenvorx) |
+| License | MIT License |
+
+### Project identity
+
+Cadenvorx distinguishes itself from generic project-management boards by integrating multi-tenant workspace isolation directly with skill-based XP progression, automated AI agent hooks (`perceive`, `reason`, `act`), and a code-submission sandbox validation pipeline.
+
+The repository represents a full-stack Next.js web application intended for engineering teams, QA reviewers, and workspace administrators who need structured task lifecycles, auditability, and automated workload balancing.
+
+### Project objectives
+
+1. Enforce multi-tenant workspace isolation and 8-role RBAC across API procedures and Next.js routes.
+2. Manage tasks through an 8-stage lifecycle (`TODO` to `COMPLETED` / `BLOCKED`) across 6 specialized categories.
+3. Automate task triage, workload reassignment, and repository documentation synchronization via dedicated AI agent modules.
+4. Provide sandboxed code submission validation, approval workflows, activity auditing, and time-tracking services.
+
+---
+
+## 2. Visual Showcase
+
+### Primary application preview
+
+<p align="center">
+  <img src="logo.png" alt="Cadenvorx brand logo" width="220" />
+</p>
+
+*Figure 1: Verified repository brand asset (`logo.png`). Dedicated UI screenshots are not yet stored in the repository.*
+
+### Additional visual references
+
+| Preview | Description |
+|---|---|
+| `src/app/login/page.tsx` | Clerk authentication entry page with demo auth-bypass trigger (`#btn-bypass-auth`) |
+| `src/app/workspaces/[workspaceId]/kanban/page.tsx` | Workspace Kanban board view for task status management |
+| `src/components/sandbox-terminal.tsx` | Interactive `SandboxTerminal` UI component for viewing code validation logs |
+
+### Architecture preview
+
+```mermaid
+flowchart TB
+    classDef client fill:#F8F6F0,stroke:#C0C0C0,stroke-width:2px,color:#414A4C
+    classDef server fill:#414A4C,stroke:#D4AF77,stroke-width:2px,color:#F8F6F0
+    classDef data fill:#E5E4E2,stroke:#C9A227,stroke-width:2px,color:#414A4C
+
+    UI["Next.js 16 App Router (src/app/)"]:::client --> MW["Clerk Middleware (src/middleware.ts)"]:::server
+    MW --> TRPC["tRPC Handler (/api/trpc/[trpc])"]:::server
+    TRPC --> Routers["workspaces, tasks, ai"]:::server
+    Routers --> Agents["AI Agents (src/server/agents/)"]:::server
+    Routers --> Sandbox["Sandbox Runner (runner.ts)"]:::server
+    Routers --> Prisma["Prisma Client (src/server/db.ts)"]:::data
+    Prisma --> PG["PostgreSQL"]:::data
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+*Figure 2: Verified system architecture from `ARCHITECTURE.md` showing Next.js App Router, Clerk middleware, tRPC routers, AI agents, SandboxRunner, and PostgreSQL via Prisma.*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Visual asset information
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Main interface: Next.js 16 App Router pages under `src/app/workspaces/[workspaceId]/` styled with Tailwind CSS v4 and Lucide icons.
+- Navigation: Multi-view workspace routing (`/kanban`, `/calendar`, `/timeline`, `/portfolio`, `/skills`, `/approvals`, `/audit`, `/integrations`, `/settings`, `/tasks/[taskId]`).
+- Primary workflow: Login (`/login`) -> Workspace selection (`/workspaces`) -> Workspace dashboard -> Task execution & `SandboxTerminal` -> Approvals & Audit.
+- Responsive behavior: Verified in `tests/e2e/login.spec.ts` requirements for viewport resizing on `/login`; full responsive coverage across all sub-views is not yet verified.
+- Design characteristics: Clean utility-first styling via `@tailwindcss/postcss` v4 (`src/app/globals.css`).
 
 ---
 
-## Table of Contents
+## 3. About the Project
 
-* [Overview](#overview)
-* [Features](#features)
-* [User Roles](#user-roles)
-* [Tech Stack](#tech-stack)
-* [System Architecture](#system-architecture)
-* [Database Design](#database-design-core-tables)
-* [API Design](#api-design)
-* [AI Layer](#ai-layer)
-* [Autonomous Work Orchestration ](#autonomous-work-orchestration-premium--enterprise-exclusive)
-* [Code Sandbox & Test Runner ](#in-platform-code-sandbox--test-runner-premium-exclusive)
-* [Subscription Tiers](#subscription-tiers)
-* [Security](#security)
-* [Installation & Setup](#installation--setup)
-* [Environment Variables](#environment-variables)
-* [Running the Application](#running-the-application)
-* [Testing](#testing)
-* [Deployment](#deployment)
-* [Future Enhancements](#future-enhancements)
-* [Development Team & Roles](#development-team--roles)
-* [Developer Story](#developer-story)
-* [License](#license)
+### Project overview
 
----
+Cadenvorx is a multi-tenant engineering workspace platform designed to unify task management, developer skill tracking, AI-assisted triage, and code validation. The backend exposes a type-safe tRPC API (`workspaces`, `tasks`, `ai`) backed by PostgreSQL and Prisma ORM, while the frontend uses Next.js 16 App Router and TanStack React Query.
 
-## Overview
+### Problem statement
 
-Cadenvorx allows organizations to create isolated workspaces where teams can manage projects, assign tasks, collaborate in real time, and analyze productivity through dashboards — now enhanced with AI-assisted prioritization and insights. The platform follows a **multi-tenant open-source architecture** with strict workspace-level data isolation, end-to-end type safety, and an AI integration layer built for the LLM era.
+Engineering and data-processing teams often rely on disconnected tools for task tracking, code validation, skill-based assignment, and audit logging. Without unified tenant isolation and automated triage, managers manually balance workloads and lack a single audit trail connecting task status, code submissions, and approvals.
 
-### Positioning
+### Proposed solution
 
-> **Cadenvorx is an Autonomous Work Orchestration Platform** that continuously distributes, optimizes, predicts, and coordinates human work across teams and organizations with minimal managerial intervention.
+Cadenvorx models workspaces, members, projects, tasks, code submissions, skill profiles, comments, and activity logs in a single relational schema (`prisma/schema.prisma`). Clerk middleware gates protected routes (`/workspaces(.*)` and `/api/trpc(.*)`), while tRPC procedures enforce workspace-level RBAC and delegate specialized operations to AI agents and `SandboxRunner`.
 
-Where traditional tools like Asana or Monday.com help teams **manage tasks**, Cadenvorx helps organizations **execute operational work autonomously** — moving the product from passive task tracking into active, continuous work orchestration. The system doesn't just assign work once; it keeps watching, reallocating, predicting, and explaining its decisions for as long as the project runs.
+### Target audience
 
----
+| Audience | Requirement | Relevant functionality |
+|---|---|---|
+| Workspace Owners & Admins | Tenant isolation, member & role governance | 8-role `WorkspaceRole` RBAC, `/settings`, `/audit` |
+| Engineering Managers & QA | Task lifecycle tracking, approvals, workload balance | Kanban/Timeline/Portfolio views, `/approvals`, `TriageAgent` |
+| Contributors & Developers | Clear task assignments, code validation, skill growth | `/tasks/[taskId]`, `SandboxTerminal`, `SkillProfile` XP/levels |
 
-## Features
+### Project scope
 
-* Authentication via Clerk / Auth.js (passkeys, social login, SSO-ready)
-* Multi-tenant workspace support with row-level security
-* Role-based access control (RBAC)
-* Project and task lifecycle management
-* Real-time collaboration and activity logs
-* AI-powered task prioritization, summarization, and insights
-* **Skill-Based Auto Task Assignment** – intelligent distribution of file-based work (CSV/Excel) across a team based on each member's skill score
-* **Agentic AI Workflows (Google ADK)** – autonomous, multi-step agents for task triage, reassignment, and file-processing orchestration
-* **Second-Brain Agent for GitHub Repos** – points at any repo (yours or public) and autonomously builds/maintains living documentation: reads commits, infers architecture decisions, flags when README/docs drift out of sync with code, and proposes doc PRs. Perceives code changes → reasons about what changed structurally → acts by drafting doc updates → learns which of its past suggestions you accepted/rejected to calibrate future ones.
-* **Agency Portfolio Mode** – cross-workspace dashboard for service providers managing multiple client organizations under one System Admin account
-* **In-Platform Code Sandbox & Test Runner** – embedded terminal to run, test, and validate code submitted against a development task
-* Analytics and productivity dashboards
-* In-app & email/push notifications with per-user preference controls
-* Time tracking and timesheet exports per task/project
-* Gantt chart and dependency-aware timeline view
-* Kanban, List, and Calendar project views
-* Approval workflows (e.g., Client/Manager sign-off before a task closes)
-* Integrations marketplace (Slack, Microsoft Teams, Google Drive, Jira, GitHub)
-* Custom fields and project templates per workspace
-* File versioning and inline document preview
-* Guest/Client share links with expiry and granular scoping
-* Workspace-wide audit log and compliance export (GDPR/CCPA ready)
-* White-label branding for agency workspaces (logo, colors, custom domain)
-* Mobile-responsive PWA with offline task viewing
+**Included in the current implementation**
+
+- Multi-tenant Prisma schema (`User`, `Workspace`, `WorkspaceMember`, `Project`, `Task`, `CodeSubmission`, `SkillProfile`, `Comment`, `ActivityLog`, `RepositoryConnection`).
+- Clerk authentication middleware (`src/middleware.ts`) and tRPC RBAC procedure factories (`src/server/trpc.ts`).
+- tRPC routers for `workspaces`, `tasks`, and `ai` (`src/server/routers/`).
+- AI agent classes (`TriageAgent`, `ReassignmentAgent`, `SecondBrainAgent`) and `SandboxRunner`.
+- Workspace App Router pages (Kanban, Calendar, Timeline, Portfolio, Approvals, Audit, Integrations, Settings, Skills, Task detail).
+
+**Partially implemented**
+
+- `SandboxRunner` (`src/server/sandbox/runner.ts`) currently simulates Docker container execution and Vitest output rather than spawning real containers.
+- `tests/e2e/login.spec.ts` targets a demo auth-bypass button (`#btn-bypass-auth`) and requires a running local server.
+
+**Outside the current implementation**
+
+- Production container orchestration for untrusted code execution.
+- Automated CI/CD pipeline configuration (no `.github/workflows` present in the repository).
+
+### Current implementation status
+
+The repository is an active `v0.1.0` prototype. Core data models, routing structure, tRPC API surface, and agent/sandbox abstractions are implemented in code, while sandbox execution and certain test mocks are simulated for local development.
 
 ---
 
-## User Roles
+## 4. Why This Project Matters
 
-| Role          | Permissions                                                                  |
-| ------------- | ----------------------------------------------------------------------------- |
-| Super Admin   | Cross-workspace platform administration, infrastructure & support access     |
-| System Admin  | Service-provider role; manages multiple client organizations on the agency's behalf (provisioning, portfolio oversight, and usage monitoring) |
-| Owner         | Workspace administration and member management                              |
-| Admin         | Workspace-level management delegated by Owner                                |
-| Manager       | Oversees specific projects/teams, assigns tasks, sets skill profiles         |
-| Member        | Create, update, and manage assigned tasks                                   |
-| Contributor   | External/freelance collaborator with scoped, time-limited project access    |
-| Client        | Outside stakeholder with read + approval access on specific deliverables    |
-| Viewer        | Read-only access to projects and tasks                                      |
-| Guest         | Temporary, link-based access to a single project or file, no login required |
+### Practical problem
 
-### Role Notes
+Managing multi-role engineering and operations workflows requires coordinating task states, verifying submissions safely, and maintaining accountability across team members.
 
-* **Super Admin** sits above workspace boundaries — used for platform support/operations, not assignable by Owners.
-* **System Admin** is the role for the service provider/agency running Cadenvorx as a managed offering — e.g., a dev shop or consultancy that sets up and operates the platform on behalf of client organizations. They get a **cross-workspace portfolio view** across every client org they service (provisioning new client workspaces, monitoring health/usage, and platform status), but cannot see internal task-level content inside a client's workspace unless explicitly granted Owner/Admin access within that workspace. This is distinct from Super Admin, which is internal platform/infrastructure access — System Admin is a customer-facing, service-delivery role.
-* **Admin** is a new delegated tier so Owners can hand off day-to-day workspace management without exposing workspace owner settings.
-* **Manager** is new and sits between Owner and Member — manages skill profiles, oversees the auto-assignment engine for their team, and runs project-level reporting, without full workspace admin rights.
-* **Contributor** is built for agencies/freelancers — access expires automatically at a configurable date or on project close.
-* **Client** is a lightweight external role for approvals/sign-off (e.g., approving a deliverable) without full Viewer-level visibility into internal discussions.
-* **Guest** is for one-off sharing — e.g., sending a single task or file link to someone outside the workspace, no account required, access auto-expires.
+### Existing challenges
 
----
+1. **Manual Task Allocation:** Assigning tasks without considering member skills and current workload leads to bottlenecks.
+2. **Fragmented Governance:** Separating task boards from code validation logs and approval trails weakens auditability.
+3. **Tenant Isolation:** Ensuring strict workspace-level boundaries across API endpoints requires consistent middleware enforcement.
 
-## Tech Stack
+### Project approach
 
-### Frontend
+Cadenvorx centralizes these concerns in a single TypeScript codebase using tRPC for end-to-end type safety, Prisma for relational integrity and tenant-indexed queries, and modular server agents (`src/server/agents/`) for triage and reassignment.
 
-* **Next.js 16 (React 19, App Router)** – Server Components, Server Actions, and streaming SSR
-* **TypeScript** – End-to-end type safety
-* **Tailwind CSS v4 + shadcn/ui (Radix primitives)** – Utility-first, accessible component system
-* **TanStack Query** – Server-state management and caching (replaces heavier global-state libraries)
+### Expected benefits
 
-### Backend
+| Area | Expected benefit | Implementation evidence |
+|---|---|---|
+| Access Control | Granular 8-role workspace permissions | `WorkspaceRole` enum & `createWorkspaceProcedure` in `src/server/trpc.ts` |
+| Task Governance | Structured 8-stage task lifecycle | `TaskStatus` enum & `tasksRouter` in `src/server/routers/tasks.ts` |
+| Developer Progression | Skill & XP tracking per workspace | `WorkspaceMember` (`xp`, `level`, `collaborationScore`) & `SkillProfile` |
 
-* **tRPC** (preferred for tightly-coupled Next.js apps) or **NestJS/Hono** for a decoupled API service
-* **Bun** as the JS runtime/package manager/test runner (Node.js 22 LTS remains a fully supported fallback)
-* **Zod** – Schema validation shared across client and server
-* **Clerk / Auth.js v5** – Authentication (JWT/session-based, SSO and passkey ready)
-* **RBAC Middleware** – Authorization control
+### Limitations and practical considerations
 
-> Alternative backend track: **Python (FastAPI or Django)** is still the strongest choice if heavy AI/ML workloads, RAG pipelines, or data-science tooling live in the same service.
-
-### Database
-
-* **PostgreSQL** (via **Supabase** or **Neon** for managed, branchable Postgres)
-* **Prisma** or **Drizzle ORM** – Type-safe queries and migrations
-* **Redis** – Caching, session storage, and rate limiting
-
-### Real-Time Communication
-
-* **WebSockets / Socket.IO**, or **Supabase Realtime / Pusher** for managed real-time channels
-
-### AI Layer
-
-* **Vercel AI SDK** – Streaming AI responses in the UI, with a unified provider interface
-* **Google Agent Development Kit (ADK)** – Orchestration framework for autonomous, multi-step agentic workflows (triage, reassignment, scheduled reporting)
-* **LangChain / LlamaIndex** – Orchestration for RAG and agentic workflows
-* **Multi-model inference layer** – pluggable across providers depending on task:
-  * **Claude API (Anthropic)** – Complex reasoning, task prioritization, nuanced summarization
-  * **Groq (Llama / Kimi / GPT-OSS on LPU inference)** – Ultra-low-latency inference for real-time features (live chat assistant, instant auto-assignment scoring, fast classification)
-  * **Gemini API (Google)** – Multimodal understanding (image/file analysis) and large-context-window tasks (e.g., reasoning over an entire large CSV/Excel dataset at once)
-* **Vector store** (pgvector on Postgres, or a dedicated vector DB) for embeddings/RAG
-* **SheetJS / Papaparse** – CSV and Excel parsing for the auto-assignment engine's file ingestion pipeline
-
-### DevOps & Infrastructure
-
-* **Docker** – Containerization
-* **Nginx** – Reverse proxy and load handling (or platform-native edge routing)
-* **GitHub Actions** – CI/CD pipeline
-* **Vercel** (frontend/edge) + **AWS** (heavy backend/AI workloads), or **Render/Railway** for simpler deployments
-* **Sentry / OpenTelemetry** – Error tracking and observability
+- `SandboxRunner` simulates container execution and security checks in-process; it should not be used to execute untrusted arbitrary code in production without real container isolation.
+- Database migrations and seeding require a running PostgreSQL instance configured via `DATABASE_URL`.
 
 ---
 
-## System Architecture
+## 5. Key Features
 
-```
-Frontend (Next.js 16 / React 19, RSC + Server Actions)
-      |
-      | tRPC / REST APIs / WebSockets
-      v
-Backend API (tRPC, NestJS, or Hono)
-      |
-      | Prisma / Drizzle ORM
-      v
-PostgreSQL (Supabase/Neon) + Redis (cache) + pgvector (AI)
-```
+### Feature 01 — Multi-Tenant Workspaces & 8-Role RBAC
 
-* Stateless backend architecture, horizontally scalable
-* Token-based authentication (JWT / session via Clerk or Auth.js)
-* Role-aware request validation enforced at the API and database (RLS) layers
-* Real-time event broadcasting
-* AI inference layer decoupled from core business logic for independent scaling
+**Purpose:** Isolate workspace data and enforce role-based permissions across all protected API calls.
+
+**Description:** Every workspace maintains its own members, projects, tasks, repository links, and activity logs. Access is gated by Clerk middleware and verified in tRPC procedures.
+
+**How it works:**
+
+1. `src/middleware.ts` protects `/workspaces(.*)` and `/api/trpc(.*)` using `clerkMiddleware`.
+2. `createTRPCContext` resolves `userId` and `email` for incoming requests.
+3. `createWorkspaceProcedure` validates `workspaceId` membership against the 8 `WorkspaceRole` values (`OWNER`, `ADMIN`, `MANAGER`, `MEMBER`, `CONTRIBUTOR`, `CLIENT`, `VIEWER`, `GUEST`).
+
+**Technical implementation:** `src/middleware.ts`, `src/server/trpc.ts`, `src/server/routers/workspaces.ts`, `prisma/schema.prisma`.
+
+**User benefit:** Prevents cross-tenant data leakage and restricts sensitive operations to authorized roles.
+
+**Implementation status:** `IMPLEMENTED_AND_VERIFIED` (in source code).
+
+### Feature 02 — 8-Stage Task Lifecycle & Multi-View Workspace
+
+**Purpose:** Track work items from creation through sandbox validation, review, and completion.
+
+**Description:** Tasks support 6 categories (`DATA_CLEANUP`, `QA_REVIEW`, `CONTENT_TAGGING`, `CLAIMS_PROCESSING`, `OCR_REVIEW`, `DEVELOPMENT`) and 8 statuses (`TODO`, `IN_PROGRESS`, `IN_SANDBOX`, `TESTS_FAILED`, `TESTS_PASSED`, `IN_REVIEW`, `COMPLETED`, `BLOCKED`).
+
+**How it works:**
+
+1. Users create and manage tasks via `tasksRouter` (`src/server/routers/tasks.ts`).
+2. Workspace views render tasks across `/kanban`, `/calendar`, `/timeline`, and `/portfolio`.
+3. Individual task pages (`/tasks/[taskId]`) display details and `SandboxTerminal`.
+
+**Technical implementation:** `src/server/routers/tasks.ts`, `src/app/workspaces/[workspaceId]/`, `prisma/schema.prisma`.
+
+**User benefit:** Teams can switch between Kanban, Calendar, Timeline, and Portfolio views using the same underlying task data.
+
+**Implementation status:** `IMPLEMENTED_NOT_FULLY_VERIFIED`.
+
+### Feature 03 — AI Agents (Triage, Reassignment, Second-Brain)
+
+**Purpose:** Automate task prioritization, workload balancing, and documentation synchronization.
+
+**Description:** Three specialized agent modules implement `perceive`, `reason`, and `act` patterns.
+
+**How it works:**
+
+1. `TriageAgent` (`src/server/agents/triage-agent.ts`) scans unassigned `TODO` tasks, scores priority based on task points (`>= 40` -> `HIGH`, else `MEDIUM`), and updates database records.
+2. `ReassignmentAgent` (`src/server/agents/reassignment-agent.ts`) evaluates member workloads and reassigns tasks.
+3. `SecondBrainAgent` (`src/server/agents/second-brain-agent.ts`) links repository commits and documentation updates.
+
+**Technical implementation:** `src/server/agents/`, `src/server/routers/ai.ts`, Vercel AI SDK (`ai`).
+
+**User benefit:** Reduces manual triage overhead and keeps documentation aligned with repository activity.
+
+**Implementation status:** `IMPLEMENTED_NOT_FULLY_VERIFIED`.
+
+### Feature 04 — Sandboxed Code Validation (`SandboxRunner`)
+
+**Purpose:** Validate code submissions against size limits and basic security patterns before review.
+
+**Description:** `SandboxRunner` (`src/server/sandbox/runner.ts`) checks submission length (max 5000 chars), blocks dangerous patterns (`require('net')`, `socket.connect`, `process.kill`), and records simulated Vitest execution logs.
+
+**How it works:**
+
+1. A user submits code through the task interface.
+2. `SandboxRunner.runSandbox` validates size and scans for blocked network/process patterns.
+3. Execution logs and pass/fail status are returned to `SandboxTerminal` (`src/components/sandbox-terminal.tsx`).
+
+**Technical implementation:** `src/server/sandbox/runner.ts`, `src/components/sandbox-terminal.tsx`.
+
+**User benefit:** Provides immediate feedback on submission format and security rules.
+
+**Implementation status:** `PARTIALLY_IMPLEMENTED` (simulated container execution).
+
+### Feature inventory
+
+| Feature | Module | Status | Verification evidence |
+|---|---|---|---|
+| Multi-Tenant RBAC | `src/server/trpc.ts`, `src/middleware.ts` | Implemented | Verified in source |
+| Task Lifecycle & Views | `src/server/routers/tasks.ts`, `src/app/workspaces/` | Implemented | Verified in source |
+| AI Agents | `src/server/agents/`, `src/server/routers/ai.ts` | Implemented | Verified in source |
+| Sandbox Runner | `src/server/sandbox/runner.ts` | Partially Implemented | Simulated Docker/Vitest logs |
+| Notifications & Time Tracker | `src/server/services/` | Implemented | `notifications.ts`, `time-tracker.ts` |
+
+### Supporting capabilities
+
+- Notification service (`src/server/services/notifications.ts`)
+- Time-tracking service (`src/server/services/time-tracker.ts`)
+- Database seeding script (`prisma/seed.ts`)
+- Workspace approvals (`/approvals`), audit logs (`/audit`), skills (`/skills`), and integrations (`/integrations`) pages
 
 ---
 
-## Database Design (Core Tables)
+## 6. How It Works
 
-* `users`
-* `workspaces`
-* `workspace_members`
-* `projects`
-* `tasks`
-* `comments`
-* `activity_logs`
-* `repository_connections` (links workspaces/projects to GitHub repositories)
-* `doc_sync_suggestions` (tracks proposed doc updates, source commits, file paths, status: draft/submitted/accepted/rejected, and user feedback text for calibration)
-* `doc_sync_metrics` (analytics on documentation sync health, drift status, and accuracy improvements)
-* `embeddings` (vector store for AI-powered search/insights)
-* `skill_profiles` (per-member skill scores by task category)
-* `file_work_units` (row/sheet-level task chunks parsed from uploaded CSV/Excel files)
-* `member_levels` (XP, level, collaboration score per member)
+### System execution overview
 
-This schema supports:
+When a user accesses the application, Next.js App Router serves the UI while `src/middleware.ts` intercepts requests to `/workspaces(.*)` and `/api/trpc(.*)` using Clerk. Authenticated requests reach `/api/trpc/[trpc]`, where `appRouter` dispatches to `workspaces`, `tasks`, or `ai` routers, which interact with PostgreSQL via Prisma (`src/server/db.ts`), AI agents, or `SandboxRunner`.
 
-* Tenant isolation (Postgres Row-Level Security)
-* Permission enforcement
-* Auditability
-* Horizontal scalability
-* AI-ready semantic search via vector embeddings
+### Primary execution lifecycle
 
----
-
-## API Design
-
-* End-to-end type-safe procedures via tRPC, or RESTful conventions with OpenAPI/Swagger for public-facing endpoints
-* Versioned endpoints (`/api/v1`) for REST consumers
-* Consistent response structures
-* Centralized error handling
-
-Example endpoints (REST variant):
-
-```
-POST   /api/v1/auth/login
-GET    /api/v1/projects
-POST   /api/v1/tasks
-PATCH  /api/v1/tasks/{id}
-POST   /api/v1/ai/prioritize
+```mermaid
+flowchart TD
+    A["User Request (Next.js App Router)"] --> B["Clerk Middleware (src/middleware.ts)"]
+    B -->|Public: /, /login| C["Render Public Page"]
+    B -->|Protected: /workspaces/*, /api/trpc/*| D["auth.protect()"]
+    D --> E["tRPC Handler (/api/trpc/[trpc])"]
+    E --> F["createTRPCContext + RBAC Middleware"]
+    F --> G["Router: workspaces / tasks / ai"]
+    G --> H["AI Agents / SandboxRunner / Services"]
+    H --> I["Prisma Client (PostgreSQL)"]
+    I --> J["Typed JSON Response to React Query"]
 ```
 
----
+### Request processing
 
-## AI Layer
+1. **Input:** Client components invoke tRPC hooks via TanStack React Query (`src/utils/trpc.ts`).
+2. **Validation:** Zod (`^4.4.3`) validates procedure inputs; `createWorkspaceProcedure` checks `workspaceId` and `WorkspaceRole`.
+3. **Processing:** Routers execute business logic or delegate to `TriageAgent`, `ReassignmentAgent`, `SecondBrainAgent`, or `SandboxRunner`.
+4. **Persistence:** Prisma Client (`@prisma/client`) reads and writes to PostgreSQL.
+5. **Response:** SuperJSON/tRPC serializes typed responses back to the client.
+6. **Error handling:** Missing credentials throw `TRPCError({ code: "UNAUTHORIZED" })`; sandbox violations return security alert logs.
 
-* **Task prioritization** – Claude-powered scoring based on deadlines, dependencies, and team velocity
-* **Smart summaries** – Auto-generated project/sprint summaries and standup digests
-* **Semantic search** – Vector-embedding-backed search across tasks, comments, and files
-* **Conversational assistant** – In-app chat for querying project status in natural language, routed to Groq for near-instant responses
-* **Multimodal file insights** – Gemini-powered analysis of uploaded CSVs, spreadsheets, and images (e.g., flagging anomalies in a dataset before it's split into work units)
-* **Model routing strategy** – a lightweight orchestration layer (LangChain/Vercel AI SDK) selects the right model per task:
+### Component interaction
 
-| Use Case | Model | Why |
-|----------|-------|-----|
-| Task prioritization, nuanced summaries | Claude | Strongest reasoning quality |
-| Live chat assistant, real-time scoring during auto-assignment | Groq | Lowest latency, near-instant token throughput |
-| Large CSV/Excel ingestion & analysis, image/file understanding | Gemini | Large context window + native multimodal input |
-| Repository analysis & doc PR drafting | Gemini / Claude | Large context/history analysis (Gemini) + high-quality prose & structural reasoning (Claude) |
+The frontend (`src/app/`) wraps pages in `src/app/_providers/trpc-provider.tsx`. API calls route through `src/app/api/trpc/[trpc]/route.ts` to `appRouter` (`src/server/routers/_app.ts`), which coordinates `db.ts`, `agents/`, `sandbox/`, and `services/`.
 
-### Agentic AI Workflows (Google Agent Development Kit)
+### Data lifecycle
 
-Cadenvorx uses **Google ADK** to run autonomous, multi-step agents rather than single-shot LLM calls for anything that requires orchestration across tools/state:
+Data enters via UI forms or seed scripts (`prisma/seed.ts`), is validated by Zod schemas, persisted in PostgreSQL tables (`User`, `Workspace`, `WorkspaceMember`, `Project`, `Task`, `CodeSubmission`, `SkillProfile`, `Comment`, `ActivityLog`), and queried with tenant-scoped `workspaceId` indices.
 
-* **Triage Agent** – continuously scans incoming file uploads and unassigned work units, decides priority order, and hands off to the Auto-Assignment engine without a human trigger.
-* **Reassignment Agent** – watches for completed work units, blocked tasks, or members going over capacity, and re-routes work in real time (the agentic backbone behind the Skill-Based Auto Task Assignment feature).
-* **Reporting Agent** – runs on a schedule (e.g., end-of-day) to compile and deliver project/portfolio summaries to Owners, Managers, and System Admins.
-* **Second-Brain Agent** – points at any repo (yours or public) and autonomously builds/maintains living documentation: reads commits, infers architecture decisions, flags when README/docs drift out of sync with code, and proposes doc PRs. Perceives code changes → reasons about what changed structurally → acts by drafting doc updates → learns which of its past suggestions you accepted/rejected to calibrate future ones.
-* Agents are composed as ADK tool-calling workflows, with Claude/Gemini/Groq plugged in underneath as the reasoning models depending on the task (see model routing table above) — ADK handles the orchestration/state/tool-execution layer, the LLMs handle the reasoning.
-* All agent actions are logged to the audit trail and are reversible by a Manager/Owner.
+### Failure handling
 
-### Agency Portfolio Mode (Service Product)
-
-Cadenvorx can be deployed/sold as a **managed service** by an agency or consultancy. This mode is built around the new **System Admin** role:
-
-* A **System Admin** account is created at the service-provider level, sitting above individual client workspaces.
-* From a single **Portfolio Dashboard**, the System Admin can: provision new client workspaces, monitor usage/health/SLA metrics across all clients, monitor platform resources, and apply standardized templates/policies across client orgs.
-* Each client workspace remains fully isolated — the System Admin's portfolio view shows aggregate metrics (status, activity, utilization) but not internal task/file content, unless the client explicitly grants elevated access for support purposes.
-* This positions Cadenvorx not just as a self-hosted tool, but as a white-label-able platform that an agency can operate on behalf of its own client base.
+Unauthenticated requests to protected routes are blocked by Clerk middleware or `isAuthed` in `src/server/trpc.ts`. `SandboxRunner` rejects snippets exceeding 5000 characters with an `Error` and flags dangerous patterns with a security alert log.
 
 ---
 
-## Skill-Based Auto Task Assignment
+## 7. Technology Stack
 
-This is Cadenvorx's signature differentiator: a self-balancing task distribution engine built specifically for teams that work off CSV/Excel data sets (e.g., data cleanup, QA review, content tagging, claims processing). It removes manual task-handoff entirely.
+### Technology overview
 
-### How It Works
+| Layer | Technology | Version | Purpose |
+|---|---|---|---|
+| Language | TypeScript | `^5` | Type-safe full-stack development |
+| Frontend | Next.js / React | `16.2.10` / `19.2.4` | App Router UI, SSR, client components |
+| Styling | Tailwind CSS | `^4` | Utility-first UI styling (`@tailwindcss/postcss`) |
+| Backend / API | tRPC | `11.0.0-rc.374` | End-to-end type-safe RPC API |
+| State / Data | TanStack React Query | `^5.101.2` | Client-side caching and mutations |
+| Validation | Zod | `^4.4.3` | Runtime input schema validation |
+| Database | PostgreSQL + Prisma | `^5.14.0` | Relational data modeling and ORM |
+| Authentication | Clerk (`@clerk/nextjs`) | `^7.5.16` | Route protection and user sessions |
+| AI | Vercel AI SDK (`ai`) | `^7.0.19` | AI agent integration |
+| Icons | Lucide React | `^1.24.0` | UI iconography |
+| Testing | Vitest / Playwright | `^4.1.10` / `^1.61.1` | Integration and E2E testing |
+| Linting | ESLint | `^9` | Code quality (`eslint-config-next` `16.2.10`) |
 
-1. **File Ingestion** – A workspace Owner/Member uploads a CSV or Excel file (or connects a live Google Sheet/Drive source). Cadenvorx parses it into discrete, assignable row-level or sheet-level work units.
-2. **Skill Profile per Member** – Every team member has a **Skill Score** per task category (e.g., data validation, formatting, domain review), built from:
-   * Historical completion speed and accuracy
-   * Manager-assigned proficiency ratings
-   * Self-reported expertise (verified over time by actual output quality)
-3. **Auto-Assignment Engine** – When a file is ingested, the engine matches work units to team members using a weighted algorithm that factors in:
-   * Member's skill score for the relevant task type
-   * Current workload/capacity (no overloading one person)
-   * Historical turnaround time
-4. **Real-Time Reassignment on Completion** – The moment a member marks their chunk complete, the engine immediately pulls the next-best-fit unprocessed unit from the same file and assigns it to the next available, best-matched member — keeping the whole team continuously fed with work without a coordinator manually redistributing rows.
-5. **Live Progress Sync** – All four (or more) team members see a shared, real-time view of file completion percentage, who's working on what, and what's left.
+### Programming languages
 
-### Productivity Leveling System
+TypeScript (`^5`) is used across the entire codebase, including Next.js pages, tRPC routers, Prisma seed scripts, AI agents, and test suites.
 
-To reinforce engagement and fair recognition, every member has a visible **Level** that grows with contribution quality and consistency:
+### Frontend technologies
 
-| Level | Title | Unlocked By |
-|-------|-------|-------------|
-| 1 | Contributor | Baseline — joined workspace |
-| 2 | Specialist | Consistent on-time, accurate completions in one category |
-| 3 | Expert | High skill score across multiple categories + low rework rate |
-| 4 | Lead Collaborator | Strong individual output **and** high collaboration score |
-| 5 | Workspace MVP | Sustained top-tier output + mentoring/helping teammates |
+Next.js `16.2.10` App Router (`src/app/`) with React `19.2.4`, Tailwind CSS v4 (`postcss.config.mjs`, `src/app/globals.css`), Lucide React icons, and `@tanstack/react-query` via `src/app/_providers/trpc-provider.tsx`.
 
-* **XP** is earned per completed work unit, weighted by accuracy and speed.
-* **Collaboration Score** (separate from raw output) tracks helpfulness — assisting teammates, reviewing others' work, resolving blockers — so leveling up rewards teamwork, not just solo throughput.
-* Levels are visible on profile cards and team dashboards, encouraging healthy, transparent competition without exposing raw performance data to Viewers.
+### Backend technologies
 
-### Why It Matters
+tRPC `11.0.0-rc.374` served via `src/app/api/trpc/[trpc]/route.ts`, with custom authentication and RBAC middleware in `src/server/trpc.ts`, modular agents in `src/server/agents/`, and services in `src/server/services/`.
 
-* Eliminates idle time between task handoffs — the moment one person finishes, the next unit is already routed to the best-fit teammate.
-* Plays to each member's strengths instead of arbitrary or first-come allocation.
-* Builds a transparent, gamified incentive layer that rewards both speed/accuracy and team collaboration equally.
-* Scales beyond 4-person teams — the same matching engine works for larger pods working across multiple files simultaneously.
+### Database and storage
 
----
+PostgreSQL accessed through Prisma ORM (`^5.14.0`) defined in `prisma/schema.prisma` and instantiated in `src/server/db.ts`.
 
-## Autonomous Work Orchestration
+### External integrations
 
-This is the evolution of the Skill-Based Auto Task Assignment engine from a one-time assignment system into a **continuous orchestration layer** — the system doesn't just split and hand off work once, it keeps watching the whole project and intervening automatically.
+| Integration | Purpose | Connection method | Status |
+|---|---|---|---|
+| Clerk | Authentication & route protection | `@clerk/nextjs` middleware & env keys | Configured |
+| Vercel AI SDK | AI agent capabilities | `ai` package (`^7.0.19`) | Installed |
+| PostgreSQL | Primary relational database | `DATABASE_URL` via Prisma | Configured |
 
-### Continuous Reallocation
+### Development and build tools
 
-The engine doesn't stop after the initial assignment. It constantly asks: who's about to go idle, who's overloaded, who's consistently faster than expected? Work is silently rebalanced mid-flight — e.g., if Member C has 40 rows left and Member B just finished, the system reallocates a portion from C to B automatically, with no manager intervention required.
-
-### Predictive Completion Engine
-
-Replaces a flat "72% complete" progress bar with a forecast: predicted completion time, a confidence score, and a risk level (Low/Medium/High), calculated from historical speed, idle time, task complexity, file size, and contributor history. Managers care about *when it'll be done*, not just how much is done.
-
-### AI Bottleneck Detection
-
-When progress slows, the system diagnoses *why* (contributor unavailable, validation queue blocked, skill mismatch) and proposes a concrete fix with an estimated time saved — turning the platform from a tracker into an advisor.
-
-### Dynamic Skill Graph
-
-Skill scores evolve from a single flat number into a per-category graph (e.g., Excel Cleaning: 95, Data Validation: 84, OCR Review: 88) that updates automatically after every completed task — no manual ratings required.
-
-### Learning Assignment Model
-
-Assignment doesn't always route to the top performer. The model can deliberately balance productivity against growth — giving a learning team member a smaller, supported share of work instead of always loading the expert, so the team's overall skill floor rises over time.
-
-### Work Recommendation Engine
-
-On file upload, the system detects the type of dataset (e.g., an invoice batch) and proposes a structured workflow (OCR → Validation → Duplicate Check → Approval) instead of a flat equal split.
-
-### Quality Prediction
-
-Before a submission is marked complete, the system estimates expected accuracy, likely error count, and which specific fields/columns are most at risk — letting contributors fix issues before review instead of after.
-
-### Digital Twin Simulation
-
-Managers can ask "what if Member B goes offline?" and the system simulates the downstream delivery impact and the best mitigation (e.g., reroute 18 tasks to Member D, cutting a 3-hour delay down to 25 minutes) — without actually disrupting the live project.
-
-### Workspace Intelligence Dashboard
-
-Beyond a generic "health score," this surfaces efficiency %, idle time %, skill utilization %, context-switching rate, and estimated automation savings (hours/month) — built for agency clients who need to justify the platform's ROI to their own clients.
-
-### Multi-Agent AI Workforce
-
-Instead of one general-purpose AI layer, specialized agents handle distinct responsibilities and communicate internally: Task Routing Agent, Quality Review Agent, Workload Balancer, Deadline Predictor, Analytics Agent, Second-Brain Doc-Sync Agent, and Workspace Health Agent. (Built on Google ADK — see AI Layer.)
-
-### Natural Language Operations
-
-Managers can issue commands conversationally instead of clicking through menus — e.g., "Move all OCR work from Team Alpha to Team Beta after 5 PM," or "Show who slowed production this week," or "Create a new workspace for Client X."
-
-### Auto SOP Generation
-
-After observing real team workflows, the system generates a written SOP, an onboarding guide, a workflow diagram, and improvement suggestions — so new hires/contributors ramp up faster without a human writing documentation by hand.
-
-### Internal Talent Marketplace
-
-For agencies running multiple client workspaces: when one client has surplus work, the system recommends pulling available, high-quality reviewers from another underutilized client workspace — turning idle capacity into usable capacity across the portfolio.
-
-### Adaptive File Chunking
-
-Chunk size is driven by row/task complexity, not a flat row count — complex rows get smaller chunks, simple rows get larger ones, so no single contributor gets an unfairly hard or easy batch.
-
-### AI Context Memory
-
-The system learns soft patterns over time — which contributors collaborate well together, who performs better at certain times of day, common validation mistakes, and client-specific workflow preferences — so every future assignment is informed by accumulated history, not just the current snapshot.
-
-### Executive Intelligence Dashboard
-
-A business-facing summary instead of raw charts: hours of manual coordination removed, average delivery improvement %, rework reduction %, and estimated monthly time savings — built to speak directly to decision-makers, not just project managers.
-
-### Second-Brain GitHub Agent
-
-Points at any repository (yours or public) and autonomously builds and maintains living documentation. It is designed to keep technical documentation dynamically updated as the codebase changes:
-* **Perceive**: Monitors repository activity via webhooks, reading commit diffs, tree structures, and pull request metadata.
-* **Reason**: Infers architectural decisions, API contract modifications, and structural shifts. It checks existing documentation (like READMEs or project wikis) to flag when they drift out of sync with code changes.
-* **Act**: Autonomously drafts targeted documentation updates and proposes them as pull requests.
-* **Learn**: Tracks which of its past documentation suggestions were accepted or rejected by the team, calibrating its future suggestions and architectural assumptions accordingly.
-
-### Explainable AI
-
-Every auto-assignment decision comes with a visible rationale (skill match %, current load %, past accuracy %, expected finish time) so managers can trust *why* the system made a call, not just accept it as a black box.
-
-### Cross-Workspace Optimization (Agency-Level)
-
-Extends Agency Portfolio Mode from passive monitoring into active optimization — e.g., detecting that Client A has idle reviewers while Client B is overloaded, and recommending a temporary cross-client reallocation with an estimated SLA improvement.
-
-### Autonomous Workflow Evolution
-
-The system observes repeated manual actions (e.g., a manager re-validating every CSV import by hand) and proposes turning that pattern into an automated pipeline, with an estimated time savings — so the platform keeps improving itself alongside the organization rather than staying static.
+`npm` (with `package-lock.json`), ESLint `^9` (`eslint.config.mjs`), TypeScript `^5` (`tsconfig.json`), Vitest `^4.1.10`, and Playwright `^1.61.1`.
 
 ---
 
-## In-Platform Code Sandbox & Test Runner
+## 8. Application Preview
 
-### The Problem It Solves
+### Interface overview
 
-In most team-based projects (especially academic/college teams), work splits unevenly by nature: one person writes the code, another does documentation, another builds the presentation, and contribution quality is hard to verify objectively for anyone except the developer — whose output can actually be run and checked. This feature gives the platform an objective, automated way to validate the one role whose work is directly testable: the code.
+The application is organized around `/login`, `/workspaces`, and `/workspaces/[workspaceId]` with dedicated sub-routes for `kanban`, `calendar`, `timeline`, `portfolio`, `approvals`, `audit`, `integrations`, `settings`, `skills`, and `tasks/[taskId]`.
 
-### How It Works
+### Workspace Views (`src/app/workspaces/[workspaceId]/`)
 
-1. **Code Submission** – The team member assigned the "Developer" task type submits their code directly against the task (file upload, Git repo link, or pasted snippet) instead of just marking the task complete.
-2. **Embedded Terminal** – A browser-based terminal/IDE runs inside the task view (no local setup required) where the submitted code executes in an isolated, sandboxed container.
-3. **Role-Based Test Cases** – The Manager/Owner (or an AI-assisted suggestion) attaches a test suite to the task at assignment time. Test cases run automatically against the submitted code and report pass/fail with output diffs.
-4. **Compatibility Check** – Beyond pass/fail, the sandbox checks the submitted code against other already-merged code in the same project (shared interfaces, function signatures, dependency versions) to flag integration conflicts before merge — not just "does it run," but "does it work with what the rest of the team already built."
-5. **AI-Assisted Optimization** – Claude reviews the passing code for performance, readability, and security issues, and suggests concrete optimizations inline (this reuses the existing AI Layer, routed to Claude for code reasoning).
-6. **Result Logging** – Test run history, pass rates, and optimization suggestions are attached to the task permanently, giving Managers an objective artifact instead of just a checkbox marked "done."
+**Purpose:** Provide role-appropriate views of workspace tasks, schedules, skills, and governance logs.
 
-### Supporting Tech
+**Main elements:**
+- Kanban board (`/kanban`), Calendar (`/calendar`), Timeline (`/timeline`), and Portfolio (`/portfolio`)
+- Governance pages: Approvals (`/approvals`), Audit (`/audit`), Settings (`/settings`), Integrations (`/integrations`)
+- Skills & XP leaderboard (`/skills`)
 
-* **Sandboxed execution**: isolated, ephemeral Docker containers (or a managed code-execution API like Piston/Judge0) per run — never executes against production infrastructure
-* **Browser terminal**: WebContainers or xterm.js + a containerized backend, streamed over WebSockets
-* **Test orchestration**: language-agnostic test runner adapters (pytest, Jest, JUnit, etc.) selected based on the submitted code's detected language
-* **Resource limits**: strict CPU/memory/time caps per execution to control hosting cost and prevent abuse
+**User interaction:** Users navigate between views within a workspace to inspect, filter, and update tasks.
 
-### New Database Tables
+### Task Detail & Sandbox Terminal (`src/app/workspaces/[workspaceId]/tasks/[taskId]/page.tsx`)
 
-* `code_submissions` (task_id, member_id, code/repo reference, language, submitted_at)
-* `test_runs` (submission_id, test_suite_id, pass/fail status, output logs, duration)
-* `compatibility_checks` (submission_id, conflicting_submission_id, conflict_type, resolved boolean)
+**Purpose:** Display individual task details and allow code submission validation.
 
----
+**Main elements:**
+- Task metadata (status, category, points, assignee)
+- `SandboxTerminal` (`src/components/sandbox-terminal.tsx`)
 
+**User interaction:** Contributors submit code snippets and inspect simulated Vitest pass/fail logs in the terminal component.
 
+### Responsive behavior
 
-## Security
-
-* Password hashing via bcrypt/argon2 (when not delegated to Clerk/Auth.js)
-* JWT-based authentication with refresh tokens, passkey support
-* Role-based authorization checks
-* Workspace-level data access validation, enforced with Postgres Row-Level Security
-* Input validation via Zod schemas shared client/server
-* Protection against common vulnerabilities (XSS, CSRF, SSRF)
-* AI input/output sanitization to prevent prompt injection from user-generated content
-* Code execution fully isolated per run (ephemeral containers, no network/filesystem access to platform infrastructure, strict resource quotas) to prevent malicious code submissions from impacting the host system
+`tests/e2e/login.spec.ts` includes E2E expectations for `/login` rendering and auth-bypass navigation. Full responsive behavior across all workspace sub-pages is not yet verified by automated tests.
 
 ---
 
-## Installation & Setup
+## 9. Getting Started
 
 ### Prerequisites
 
-* Bun ≥ 1.1 (or Node.js ≥ 22 LTS) / Python ≥ 3.12 if using the FastAPI/Django track
-* PostgreSQL (or a Supabase/Neon account)
-* Docker (optional, recommended for local parity)
+Ensure the following are installed:
 
-### Clone Repository
+| Requirement | Minimum version | Purpose |
+|---|---|---|
+| Node.js | `20+` (`@types/node: ^20`) | JavaScript/TypeScript runtime |
+| npm | Included with Node.js | Package management (`package-lock.json`) |
+| PostgreSQL | `14+` (recommended) | Primary database for Prisma |
+
+### Clone the repository
 
 ```bash
 git clone https://github.com/TheOrionGD/Cadenvorx.git
 cd Cadenvorx
 ```
 
----
+### Install dependencies
 
-## Environment Variables
+```bash
+npm install
+```
 
-Create a `.env` file in the backend directory:
+### Environment configuration
+
+Create a local environment file using the example configuration:
+
+```bash
+cp .env.example .env
+```
+
+Configure the required variables:
 
 ```env
-DATABASE_URL=postgresql://user:password@localhost:5432/Cadenvorx
-REDIS_URL=redis://localhost:6379
-JWT_SECRET=your_jwt_secret
-JWT_REFRESH_SECRET=your_refresh_secret
-CLERK_SECRET_KEY=your_clerk_secret
-ANTHROPIC_API_KEY=your_anthropic_api_key
-GROQ_API_KEY=your_groq_api_key
-GEMINI_API_KEY=your_gemini_api_key
-PORT=5000
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/cadenvorx
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+PORT=3000
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_your_publishable_key
+CLERK_SECRET_KEY=sk_test_your_secret_key
 ```
 
----
+| Variable | Required | Purpose |
+|---|---|---|
+| `DATABASE_URL` | Yes | PostgreSQL connection string for Prisma |
+| `NEXT_PUBLIC_APP_URL` | Yes | Base URL for the Next.js application |
+| `PORT` | No | Local server port (defaults to `3000`) |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Yes | Clerk frontend publishable key |
+| `CLERK_SECRET_KEY` | Yes | Clerk backend secret key |
 
-## Running the Application
+Never commit real credentials or secrets.
 
-### Backend
+### Database setup
+
+Push the Prisma schema to your PostgreSQL database and generate the Prisma client:
 
 ```bash
-bun install
-bun run dev
+npx prisma generate
+npx prisma db push
 ```
 
-or (Python/FastAPI track)
+Optionally seed the database using `prisma/seed.ts`:
 
 ```bash
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
+npx tsx prisma/seed.ts
 ```
 
-### Frontend
+### Start the development environment
 
 ```bash
-bun install
-bun run dev
+npm run dev
 ```
 
----
-
-## Testing
-
-* Unit tests for services and utilities (Vitest/Bun test runner)
-* API integration tests
-* Role-based access validation
-* End-to-end tests (Playwright)
+### Build the application
 
 ```bash
-bun run test
+npm run build
 ```
 
----
+### Run tests
 
-## Deployment
+```bash
+npx vitest run
+npx playwright test
+```
 
-* Dockerized services
-* Nginx reverse proxy (or platform-native edge routing on Vercel)
-* Managed PostgreSQL instance (Supabase/Neon)
-* CI/CD with GitHub Actions
+### Verify installation
 
-Supported platforms:
+Open `http://localhost:3000/login` in a browser after running `npm run dev` to confirm the login page renders.
 
-* Vercel (frontend/edge)
-* AWS
-* Render
-* Railway
+### Troubleshooting
 
----
-
-## Future Enhancements
-
-* Native mobile app (React Native / Expo) beyond the current PWA
-* Custom/configurable role builder (mix-and-match permissions beyond the fixed role set)
-* Predictive analytics (sprint risk forecasting, burnout/workload alerts)
-* GraphQL API support for multi-client data aggregation
-* Self-service white-label storefront for agencies to onboard their own clients
+| Problem | Possible cause | Resolution |
+|---|---|---|
+| Prisma connection error | PostgreSQL not running or invalid `DATABASE_URL` | Start PostgreSQL and verify `.env` `DATABASE_URL` |
+| Clerk auth redirect loop | Missing or invalid Clerk keys in `.env` | Populate `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` |
+| Playwright E2E test fails | Dev server not running on port 3000 | Run `npm run dev` before executing `npx playwright test` |
 
 ---
 
-## Development Team & Roles
+## 10. How to Use
 
-To ensure balanced workloads and avoid single-person development silos, the Cadenvorx team operates on a **cross-functional, collaborative model**. Responsibilities are shared across complementary skill sets so that no single component (like the frontend portal or the database) is built in isolation.
+### Initial access
 
-### Cross-Functional Collaboration Matrix
+Navigate to `http://localhost:3000/login` to sign in via Clerk (or use the demo auth-bypass button `#btn-bypass-auth` when testing locally).
 
-| Functional Area | Primary Lead | Co-Developers / Collaborators |
-| :--- | :--- | :--- |
-| **System Architecture & AI Integration** | Godfrey | Vijesh (DB Sync), Santosh (Sandboxing) |
-| **Frontend UI/UX & State Management** | Yuvaraj | Godfrey (RSC & APIs), Santosh (E2E Testing) |
-| **Backend APIs & Ingestion Engines** | Vijesh | Godfrey (tRPC/Zod), Santosh (Middleware & Security) |
-| **DevOps, Security, & Testing** | Santosh | All Members (Unit & E2E Testing, Security Reviews) |
+### Authentication workflow
 
----
+`src/middleware.ts` enforces Clerk authentication on `/workspaces(.*)` and `/api/trpc(.*)`. Unauthenticated requests are redirected to sign-in.
 
-### Team Members & Focus Areas
+### Main application workflow
 
-* **Godfrey** — **Lead Full-Stack Architect**
-  * **Focus**: Full-Stack System Design, tRPC API Integration, and AI Orchestration.
-  * **Collaborative Responsibilities**:
-    * Co-develops Next.js 16 frontend architecture and Server Components with **Yuvaraj** to ensure seamless data flows and state synchronization.
-    * Designs core API boundaries (tRPC/REST) and Zod schema validations.
-    * Coordinates with **Vijesh** on database design, caching patterns (Redis), and vector embeddings (pgvector).
-    * Assists **Santosh** with designing security middleware, containerization (Docker), and sandbox code execution environments.
+1. Sign in at `/login`.
+2. Select or create a workspace at `/workspaces`.
+3. Open a workspace dashboard (`/workspaces/[workspaceId]`).
+4. Manage tasks via `/kanban`, `/calendar`, `/timeline`, or `/portfolio`.
+5. Open a task (`/tasks/[taskId]`) to run code validation in `SandboxTerminal` and track approvals in `/approvals` and `/audit`.
 
-* **Yuvaraj** — **Frontend UI/UX & Interaction Engineer**
-  * **Focus**: UI Components, Interactive Portals, and Real-Time State Management.
-  * **Collaborative Responsibilities**:
-    * Leads the design and implementation of responsive user interfaces, Gantt/Kanban charts, and collaboration panels.
-    * Collaborates with **Godfrey** on integrating streaming SSR, Server Actions, and frontend state synchronization (TanStack Query).
-    * Integrates WebSocket real-time channels and frontend Clerk/Auth.js flows.
-    * Works with **Santosh** to write and maintain automated E2E tests (Playwright) to ensure frontend reliability.
+### Task Triage & Assignment
 
-* **Vijesh** — **Backend & Database Engineer**
-  * **Focus**: PostgreSQL Schema Architecture, Data Ingestion Pipelines, and Cache Optimization.
-  * **Collaborative Responsibilities**:
-    * Designs and optimizes database tables, migrations (Prisma/Drizzle ORM), and pgvector similarity queries.
-    * Co-develops the CSV/Excel file parser and auto-assignment engine alongside **Godfrey** (AI triage rules) and **Santosh** (worker limits).
-    * Integrates Redis caching layer to minimize database load on critical endpoints.
-    * Implements Postgres Row-Level Security (RLS) policies and database access control checks in cooperation with **Santosh**.
+**Purpose:** Automatically prioritize unassigned `TODO` tasks.
 
-* **Santosh** — **DevSecOps & QA Lead**
-  * **Focus**: Cloud Infrastructure, Application Security, CI/CD, and Automated Testing.
-  * **Collaborative Responsibilities**:
-    * Provisions and maintains deployment environments (Vercel, AWS, Docker, Nginx) and CI/CD workflows (GitHub Actions).
-    * Leads application security auditing, input sanitization, and isolated execution sandbox design for code validation.
-    * Standardizes testing frameworks (Vitest/Bun test runners) and partners with **Yuvaraj** on frontend test coverage.
-    * Collaborates with **Vijesh** on database access security, server-side rate-limiting, and error telemetry (Sentry).
+**Instructions:**
 
----
+1. Ensure tasks exist in `TODO` status with `assignedTo: null`.
+2. Invoke the AI triage endpoint via `aiRouter`.
+3. `TriageAgent` scans tasks (`perceive`), assigns `HIGH` or `MEDIUM` priority (`reason`), and updates the database (`act`).
+4. View updated task priorities on the workspace board.
 
-## Developer Story
+**Expected output:** Unassigned tasks receive priority classifications.
 
-To see how the team collaborates in practice, let's trace the journey of building a new feature—like the **Skill-Based Auto Task Assignment** engine—as it flows through the codebase. This is a story of how our team's cross-functional roles work together to bring Cadenvorx to life.
+**Error handling:** Unauthorized callers receive `TRPCError` (`UNAUTHORIZED`).
 
-### Act I: The Architectural Blueprint & Intelligent Backbone
-The journey begins with **Godfrey (Lead Full-Stack Architect)**. He sits down to design the overall system topology and outline how the backend services communicate. He sets up the type-safe tRPC routers and designs the Zod request/response validation schemas. Since this feature requires intelligent triage, Godfrey constructs the multi-step agent workflows using the **Google Agent Development Kit (ADK)** and sets up model-routing logic to delegate heavy parsing tasks to Gemini and fast classifications to Groq.
+### Code Submission & Sandbox Validation
 
-### Act II: The Relational Foundation & Data Ingestion
-With the blueprints ready, Godfrey hands the design off to **Vijesh (Backend & Database Engineer)** to build the database engine. Vijesh designs the PostgreSQL database schema, adding the new `skill_profiles` and `file_work_units` tables, and runs migrations via Prisma/Drizzle ORM. He then writes the core ingestion pipelines to parse Excel/CSV uploads and caches the live worker capacities in Redis. Vijesh coordinates with Godfrey to align these schema structures with tRPC and sets up pgvector tables to handle similarity matches.
+**Purpose:** Validate code snippets before moving tasks to review.
 
-### Act III: The Interactive Interface & User Experience
-As the backend logic and database schemas take shape, **Yuvaraj (Frontend Developer)** takes the lead on the user interface. He crafts the interactive team dashboard, real-time file-processing progress bars, and the Kanban/timeline views using Next.js 16 (App Router), Tailwind CSS v4, and shadcn/ui. 
-To bring the interface to life, Yuvaraj partners with **Godfrey** to hook up Next.js Server Components and Server Actions, streaming live data to the UI. Yuvaraj sets up client state management via TanStack Query and implements real-time updates using WebSockets/Socket.IO so that managers see task status updates instantaneously.
+**Instructions:**
 
-### Act IV: Hardening the Core, QA, and Launch
-Before any code goes live, **Santosh (DevSecOps & QA Lead)** enters the picture to secure and deploy the code. He reviews the backend endpoints, configuring JWT session checks, Clerk auth strategies, and PostgreSQL Row-Level Security (RLS) policies to keep workspace data strictly isolated. 
-To validate the assignment logic, Santosh configures unit and integration test suites using Vitest and Bun, while working with Yuvaraj to run Playwright E2E browser tests on the dashboard. He isolates the platform's in-browser execution sandbox inside ephemeral Docker containers. Finally, Santosh pushes the code through CI/CD pipelines (GitHub Actions) to Vercel and AWS, setting up Sentry and OpenTelemetry so the team has full observability over the system.
+1. Open a task at `/workspaces/[workspaceId]/tasks/[taskId]`.
+2. Submit a code snippet (under 5000 characters).
+3. `SandboxRunner` checks for blocked patterns and simulates Vitest execution.
+4. Inspect logs in `SandboxTerminal`.
 
----
+**Expected output:** Simulated Vitest pass/fail output and execution duration.
 
-## License
+**Error handling:** Snippets over 5000 characters throw an error; blocked network/process patterns return a security alert log.
 
-This project is open-source and licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+### Role-based operations
+
+| Role | Available actions | Restrictions |
+|---|---|---|
+| `OWNER` / `ADMIN` | Full workspace, member, and settings management | Scoped to assigned `workspaceId` |
+| `MANAGER` | Task triage, approvals, and team coordination | Restricted from owner-level billing/deletion |
+| `MEMBER` / `CONTRIBUTOR` | Task execution, code submissions, comments | Cannot perform admin-only RBAC actions |
+| `CLIENT` / `VIEWER` / `GUEST` | Read-only visibility (role-dependent) | Restricted from mutating workspace state |
+
+### Common usage scenarios
+
+**Scenario 1 — Auto-Assigning a Task**
+
+A manager triggers task auto-assignment; `tests/integration/assignment.test.ts` demonstrates candidate selection based on `collaborationScore` and `skillProfiles` scores.
+
+**Scenario 2 — Validating a Submission**
+
+A contributor submits a snippet to `SandboxRunner`; clean code returns simulated passing Vitest assertions, while `require('net')` triggers a security block.
+
+### Ending a session
+
+Sign out through Clerk session controls in the UI, which clears the active session token and gates `/workspaces/*` routes.
 
 ---
 
-## Authors
+## 11. Project Highlights
 
-**[Team Cadenvorx](https://github.com/TheOrionGD)**
+### Engineering highlights
+
+- **End-to-End Type Safety:** tRPC 11 + Zod 4 + TypeScript 5 + Prisma 5 provide full type inference from database models to React components.
+- **Multi-Tenant Indexing:** `prisma/schema.prisma` indexes `workspaceId` and `userId` across tenant-scoped models.
+- **Modular Agent Architecture:** AI logic is cleanly separated into `TriageAgent`, `ReassignmentAgent`, and `SecondBrainAgent` under `src/server/agents/`.
+
+### Important implementation decisions
+
+| Decision | Reason | Technical impact |
+|---|---|---|
+| tRPC 11 with App Router | Eliminate REST boilerplate and share types | Centralized `appRouter` in `src/server/routers/_app.ts` |
+| Clerk Middleware | Offload session management and route gating | Protects `/workspaces(.*)` and `/api/trpc(.*)` |
+| Simulated `SandboxRunner` | Enable local testing without Docker daemon | Fast feedback, but requires real containerization for production |
+
+### Distinctive capabilities
+
+Combines gamified developer progression (`xp`, `level`, `collaborationScore` on `WorkspaceMember`) with automated task triage and sandboxed submission checks.
+
+### Engineering challenges
+
+Balancing multi-tenant RBAC enforcement across both Next.js middleware and tRPC procedures while keeping local testing lightweight via mocked Prisma contexts in Vitest.
+
+### Implementation status summary
+
+| Area | Status | Notes |
+|---|---|---|
+| Core Schema & RBAC | Implemented | `prisma/schema.prisma`, `src/server/trpc.ts` |
+| App Router Pages | Implemented | 12+ workspace routes under `src/app/` |
+| AI Agents & Sandbox | Prototype | Simulated execution in `SandboxRunner` |
 
 ---
 
-### 🌟 Collaborate with Team Cadenvorx
+## 12. Technical Overview
 
-Cadenvorx is a team of developers focused on building practical, impactful software through collaboration and thoughtful engineering.
+### Project structure
 
-If you're shaping a product, contributing to open source, building for a hackathon, or exploring a personal system, we'd be glad to connect with fellow builders who enjoy turning ideas into something meaningful.
+```text
+Cadenvorx/
+├── prisma/
+│   ├── schema.prisma          # Multi-tenant PostgreSQL schema
+│   └── seed.ts                # Database seed script
+├── public/                    # Static SVG assets
+├── src/
+│   ├── middleware.ts          # Clerk route protection
+│   ├── app/                   # Next.js 16 App Router pages & tRPC API route
+│   │   ├── _providers/        # React Query + tRPC provider
+│   │   ├── api/trpc/[trpc]/   # tRPC HTTP handler
+│   │   ├── login/             # Login page
+│   │   └── workspaces/        # Multi-tenant workspace views
+│   ├── components/
+│   │   └── sandbox-terminal.tsx
+│   ├── server/
+│   │   ├── db.ts              # Prisma client singleton
+│   │   ├── trpc.ts            # tRPC context & RBAC middleware
+│   │   ├── agents/            # Triage, Reassignment, Second-Brain agents
+│   │   ├── routers/           # workspaces, tasks, ai, _app
+│   │   ├── sandbox/           # SandboxRunner
+│   │   └── services/          # notifications, time-tracker
+│   └── utils/
+│       └── trpc.ts            # tRPC client hooks
+├── tests/
+│   ├── e2e/login.spec.ts      # Playwright E2E test
+│   └── integration/assignment.test.ts  # Vitest integration test
+├── .env.example
+├── logo.png
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
 
-### 🤝 Collaborate with the Entire Team
+### Module responsibilities
 
-If your project needs support across design, frontend, backend, AI, security, or deployment, we'd be happy to explore it. You can reach out through a GitHub Issue or Discussion.
+| Module | Responsibility | Main implementation |
+|---|---|---|
+| Auth Middleware | Protect workspace and tRPC routes | `src/middleware.ts` |
+| tRPC Core | Context creation, `protectedProcedure`, RBAC | `src/server/trpc.ts` |
+| API Routers | Workspace, task, and AI endpoints | `src/server/routers/` |
+| AI Agents | Triage, reassignment, docs sync | `src/server/agents/` |
+| Sandbox | Code size/security checks & test simulation | `src/server/sandbox/runner.ts` |
+| Database | Prisma schema & client | `prisma/schema.prisma`, `src/server/db.ts` |
 
-### 👨‍💻 Work with Individual Team Members
+### Internal architecture
 
-If you need help in a specific area, you can contact the most relevant team member directly through their GitHub profile or repository discussions.
+`src/server/routers/_app.ts` merges `workspacesRouter`, `tasksRouter`, and `aiRouter`. Protected procedures pass through `isAuthed` or `createWorkspaceProcedure` before accessing Prisma or server services.
 
-### 🚀 Open Source, Learning & Mentorship
+### Data flow
 
-We also welcome students, beginners, and open-source contributors looking for guidance, feedback, or mentorship.
+UI -> `trpc-provider.tsx` -> `/api/trpc/[trpc]` -> `appRouter` -> `workspaces`/`tasks`/`ai` -> `db.ts` (PostgreSQL).
 
-> **Innovate. Build. Impact.**
-> If you're building something meaningful, we'd love to collaborate.
+### API interaction
+
+All client-server communication uses tRPC over HTTP (`/api/trpc/[trpc]`) with TanStack React Query.
+
+### Database interaction
+
+`src/server/db.ts` exports the Prisma Client connected via `DATABASE_URL`. Models use UUID primary keys and cascading deletes on `Workspace` and `User` relations.
+
+### State and processing
+
+Client state is managed by TanStack React Query (`@tanstack/react-query`). Server processing is stateless per request, with persistent state stored in PostgreSQL.
+
+### Configuration management
+
+Environment variables are documented in `.env.example` and loaded by Next.js and Prisma.
+
+### Important implementation constraints
+
+- `SandboxRunner` is a simulated runner and does not provide OS-level container isolation.
+- `package.json` does not define dedicated `test` or `test:e2e` scripts; Vitest and Playwright are invoked directly via `npx`.
+
+---
+
+## 13. Security and Reliability
+
+### Authentication
+
+Handled by `@clerk/nextjs` (`src/middleware.ts`) protecting `/workspaces(.*)` and `/api/trpc(.*)`.
+
+### Authorization
+
+`createWorkspaceProcedure` in `src/server/trpc.ts` enforces `WorkspaceRole` checks against `workspaceId`.
+
+### Input validation
+
+tRPC procedures validate inputs with Zod (`^4.4.3`). `SandboxRunner` enforces a 5000-character limit on code snippets.
+
+### Secret management
+
+Secrets (`DATABASE_URL`, `CLERK_SECRET_KEY`) are excluded from version control via `.gitignore` and templated in `.env.example`.
+
+### Data protection
+
+Workspace data is logically isolated by `workspaceId` foreign keys and indices in `prisma/schema.prisma`.
+
+### Error handling
+
+`src/server/trpc.ts` formats errors via tRPC's `errorFormatter` and throws `TRPCError` (`UNAUTHORIZED`) for missing sessions.
+
+### Dependency security
+
+Dependencies are pinned via `package-lock.json`.
+
+### Reliability considerations
+
+`SandboxRunner` blocks dangerous patterns (`require('net')`, `socket.connect`, `process.kill`) before simulated execution.
+
+### Known limitations
+
+- No rate limiting or external WAF configured in the repository.
+- `SandboxRunner` is simulated and not hardened for untrusted production workloads.
+
+---
+
+## 14. Testing and Deployment
+
+### Testing strategy
+
+The repository includes unit/integration tests using Vitest (with mocked Prisma contexts) and E2E browser tests using Playwright.
+
+### Test inventory
+
+| Test area | Framework or method | Coverage | Verification status |
+|---|---|---|---|
+| Task Auto-Assignment | Vitest (`tests/integration/assignment.test.ts`) | Mocked candidate selection & workload balance | Present in repo |
+| Login & Auth Bypass | Playwright (`tests/e2e/login.spec.ts`) | `/login` rendering & `#btn-bypass-auth` redirect | Present in repo (requires running server) |
+
+### Execute tests
+
+```bash
+npx vitest run
+npx playwright test
+```
+
+### Build verification
+
+```bash
+npm run build
+npm run lint
+```
+
+### CI/CD
+
+No `.github/workflows` or automated CI/CD pipelines are currently configured in the repository.
+
+### Deployment architecture
+
+Designed as a standard Next.js 16 full-stack application (`npm run build` followed by `npm run start`) backed by a managed PostgreSQL database and Clerk authentication.
+
+### Deployment procedure
+
+1. Provision a PostgreSQL database and Clerk application.
+2. Set production environment variables (`DATABASE_URL`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`).
+3. Run `npx prisma generate && npx prisma db push`.
+4. Build and start with `npm run build && npm run start`.
+
+### Operational verification
+
+Verify that `/login` loads without errors and protected `/workspaces` routes redirect unauthenticated users.
+
+### Deployment limitations
+
+No Dockerfile, Kubernetes manifests, or IaC templates are included in the repository.
+
+---
+
+## 15. Future Improvements
+
+### Planned technical improvements
+
+1. **Real Container Sandboxing:** Replace simulated `SandboxRunner` execution with isolated ephemeral Docker/Firecracker containers.
+2. **CI/CD Automation:** Add GitHub Actions workflows for `eslint`, `vitest`, `next build`, and Playwright E2E checks.
+3. **Expanded Test Coverage:** Add integration tests for `workspacesRouter`, `aiRouter`, and all `WorkspaceRole` RBAC boundaries.
+
+### Architecture improvements
+
+Decouple long-running AI agent tasks into background job queues rather than synchronous tRPC requests.
+
+### Feature improvements
+
+Complete live GitHub webhook synchronization for `SecondBrainAgent` and `RepositoryConnection`.
+
+### Testing improvements
+
+Add automated test scripts (`test`, `test:e2e`) to `package.json` and cover all workspace sub-views.
+
+### Security improvements
+
+Add rate limiting on `/api/trpc` endpoints and strict CSP headers in `next.config.ts`.
+
+---
+
+## 16. Skills Demonstrated
+
+### Technical skills
+
+| Skill | Application in this project | Evidence |
+|---|---|---|
+| Full-Stack TypeScript | Next.js 16 App Router + tRPC 11 + Prisma 5 | `src/app/`, `src/server/` |
+| Multi-Tenant Database Design | Tenant-indexed PostgreSQL schema with RBAC enums | `prisma/schema.prisma` |
+| Authentication & Security | Clerk route gating & tRPC RBAC middleware | `src/middleware.ts`, `src/server/trpc.ts` |
+| AI Agent Engineering | `perceive`/`reason`/`act` agent modules | `src/server/agents/` |
+
+### Engineering skills
+
+- End-to-end type-safe API design with tRPC and Zod
+- Modular separation of routers, agents, sandbox, and services
+- Automated testing setup with Vitest and Playwright
+- Clean repository documentation (`PRD.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`)
+
+### Problem-solving
+
+Designed a unified workspace model that connects task lifecycles, developer skill XP, AI triage, and code validation logs in one relational schema.
+
+### Practical development experience
+
+Demonstrates building a multi-tenant SaaS architecture from schema design through frontend routing, authentication, and test scaffolding.
+
+---
+
+## 17. Author Profile
+
+### Project author
+
+**Godfrey T R (TheOrionGD)**
+
+Lead developer and repository maintainer responsible for the Cadenvorx architecture, tRPC/Zod APIs, AI agent modules, and full-stack Next.js implementation.
+
+### Profiles
+
+- GitHub: [https://github.com/TheOrionGD](https://github.com/TheOrionGD)
+- LinkedIn: [https://www.linkedin.com/in/theoriongd/](https://www.linkedin.com/in/theoriongd/)
+
+### Project contribution
+
+Authored the repository initialization, project renaming to Cadenvorx, tRPC routers, Prisma integration, and documentation.
+
+### Repository contributors
+
+| Contributor | Role / Access | GitHub Profile | Codebase Attribution |
+|---|---|---|---|
+| **Godfrey T R (TheOrionGD)** | Admin (Accepted) | [https://github.com/TheOrionGD](https://github.com/TheOrionGD) | Lead Full-Stack Architect (`Godfrey`) |
+| **Yuvaraj** | Write (Accepted) | [https://github.com/Yuvaraj-pro](https://github.com/Yuvaraj-pro) | Collaborator |
+| **Vijesh** | Team Collaborator | — | Backend & Database Engineer (`Vijesh`) |
+| **Santosh GV** | Team Collaborator | — | DevSecOps & QA Lead (`Santosh`) |
+
+---
+
+## 18. License and Acknowledgements
+
+### License
+
+This project is distributed under the **MIT License**.
+
+See the [LICENSE](LICENSE) file for complete licensing terms.
+
+### Third-party acknowledgements
+
+| Resource | Purpose | Attribution or license |
+|---|---|---|
+| Next.js & React | Full-stack web framework & UI library | MIT License |
+| tRPC & TanStack React Query | Type-safe RPC API & data fetching | MIT License |
+| Prisma | PostgreSQL ORM & schema management | Apache-2.0 License |
+| Clerk (`@clerk/nextjs`) | Authentication & middleware | Commercial / Clerk Terms |
+| Vercel AI SDK (`ai`) | AI agent tooling | Apache-2.0 License |
+| Tailwind CSS & Lucide React | Styling & UI icons | MIT / ISC License |
+
+### Assets and references
+
+- `logo.png` — Project brand asset in repository root.
+- `public/*.svg` — Default Next.js / Vercel SVG assets.
+
+### Final note
+
+Cadenvorx (`v0.1.0`) is an active prototype demonstrating a multi-tenant, AI-assisted engineering workspace platform. Core schemas, RBAC, routers, and UI routes are implemented in code, while sandboxed code execution is currently simulated for local development.
+
+---
+
+<p align="center">
+  <sub>Powered by Next.js 16, tRPC 11, Prisma 5, Clerk, and Vercel AI SDK · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+</p>
+
+<p align="center">
+  <sub>Part of TheOrionGD Product Line · Cadenvorx</sub>
+</p>
